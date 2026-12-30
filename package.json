@@ -1,0 +1,62 @@
+{
+  "name": "copy-upload-paths",
+  "displayName": "Copy Paths for Upload",
+  "publisher": "local-tools",
+  "version": "1.1.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "description": "Copy quoted local file paths from diffs, tabs and Explorer.",
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "uploadPaths.copy",
+        "title": "Copy Paths for Upload"
+      },
+      {
+        "command": "uploadPaths.all",
+        "title": "Copy All Open Paths for Upload"
+      },
+      {
+        "command": "uploadPaths.tabs",
+        "title": "Copy Paths for Upload"
+      },
+      {
+        "command": "uploadPaths.format",
+        "title": "Format Copied Paths for Upload"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "uploadPaths.copy",
+        "key": "alt+u",
+        "when": "editorFocus && !inQuickOpen"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "uploadPaths.copy",
+          "when": "resourceScheme == file",
+          "group": "cutcopypaste@99"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "uploadPaths.tabs",
+          "group": "1_copy@99"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "uploadPaths.tabs",
+          "when": "false"
+        }
+      ]
+    }
+  }
+}
